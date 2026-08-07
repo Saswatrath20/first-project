@@ -1,0 +1,231 @@
+
+package Assignment4;
+import java.util.Scanner;
+
+class Node {
+    protected int regd_no;
+    protected float mark;
+    protected Node next;
+
+    Node(int regd_no, float mark) {
+        this.regd_no = regd_no;
+        this.mark = mark;
+        this.next = null;
+    }
+}
+
+public class SLL {
+    static Scanner sc = new Scanner(System.in);
+
+    // 1. Create Method (Initializes first node)
+    public static void create(Node start) {
+        System.out.print("Enter Regd No: ");
+        start.regd_no = sc.nextInt();
+        System.out.print("Enter Mark: ");
+        start.mark = sc.nextFloat();
+    }
+
+    // a-i. Insert at Beginning
+    public static Node InsBeg(Node start) {
+        System.out.print("Enter Regd No: ");
+        int r = sc.nextInt();
+        System.out.print("Enter Mark: ");
+        float m = sc.nextFloat();
+        Node newNode = new Node(r, m);
+        newNode.next = start;
+        return newNode;
+    }
+
+    // a-ii. Insert at End
+    public static Node InsEnd(Node start) {
+        System.out.print("Enter Regd No: ");
+        int r = sc.nextInt();
+        System.out.print("Enter Mark: ");
+        float m = sc.nextFloat();
+        Node newNode = new Node(r, m);
+        if (start == null) return newNode;
+        Node temp = start;
+        while (temp.next != null) temp = temp.next;
+        temp.next = newNode;
+        return start;
+    }
+
+    // a-iii. Insert at Any Position
+    public static Node InsAny(Node start) {
+        System.out.print("Enter position: ");
+        int pos = sc.nextInt();
+        if (pos == 1) return InsBeg(start);
+        
+        System.out.print("Enter Regd No: ");
+        int r = sc.nextInt();
+        System.out.print("Enter Mark: ");
+        float m = sc.nextFloat();
+        Node newNode = new Node(r, m);
+        
+        Node temp = start;
+        for (int i = 1; temp != null && i < pos - 1; i++) 
+        	temp = temp.next;
+        
+        if (temp == null) {
+            System.out.println("Position out of bounds.");
+        } else {
+            newNode.next = temp.next;
+            temp.next = newNode;
+        }
+        return start;
+    }
+
+    // b-i. Delete from Beginning
+    public static Node DelBeg(Node start) {
+        if (start == null) {
+            System.out.println("List is empty.");
+            return null;
+        }
+        return start.next;
+    }
+
+    // b-ii. Delete from End
+    public static Node DelEnd(Node start) {
+        if (start == null || start.next == null) return null;
+        Node temp = start;
+        while (temp.next.next != null) temp = temp.next;
+        temp.next = null;
+        return start;
+    }
+
+    // b-iii. Delete from Any Position
+    public static Node DelAny(Node start) {
+        System.out.print("Enter position: ");
+        int pos = sc.nextInt();
+        if (start == null) return null;
+        if (pos == 1) return start.next;
+        
+        Node temp = start;
+        for (int i = 1; temp != null && i < pos - 1; i++) temp = temp.next;
+        
+        if (temp == null || temp.next == null) {
+            System.out.println("Position not found.");
+        } else {
+            temp.next = temp.next.next;
+        }
+        return start;
+    }
+
+    // b-iv. Delete by Regd No
+    public static Node DelByReg(Node start) {
+        System.out.print("Enter Regd No to delete: ");
+        int reg = sc.nextInt();
+        if (start == null) return null;
+        if (start.regd_no == reg) return start.next;
+        
+        Node temp = start;
+        while (temp.next != null && temp.next.regd_no != reg) temp = temp.next;
+        
+        if (temp.next == null) System.out.println("Error: Registration number not found.");
+        else temp.next = temp.next.next;
+        return start;
+    }
+
+    // c. Search and Update
+    public static void search(Node start) {
+        System.out.print("Enter Regd No to search: ");
+        int reg = sc.nextInt();
+        Node temp = start;
+        while (temp != null) {
+            if (temp.regd_no == reg) {
+                System.out.print("Enter new mark: ");
+                temp.mark = sc.nextFloat();
+                return;
+            }
+            temp = temp.next;
+        }
+        System.out.println("Error: Student not found.");
+    } 
+
+    // d. Sort (Bubble Sort approach on data)
+    public static void sort(Node start) {
+        if (start == null) return;
+        boolean swapped;
+        do {
+            swapped = false;
+            Node current = start;
+            while (current.next != null) {
+                if (current.mark < current.next.mark) {
+                    // Swap Marks
+                    float tempMark = current.mark;
+                    current.mark = current.next.mark;
+                    current.next.mark = tempMark;
+                    // Swap Regd No
+                    int tempReg = current.regd_no;
+                    current.regd_no = current.next.regd_no;
+                    current.next.regd_no = tempReg;
+                    swapped = true;
+                }
+                current = current.next;
+            }
+        } while (swapped);
+    }
+
+    // e. Count
+    public static int count(Node start) {
+        int c = 0;
+        Node temp = start;
+        while (temp != null) {
+            c++;
+            temp = temp.next;
+        }
+        return c;
+    }
+
+    // f. Reverse
+    public static Node reverse(Node start) {
+        Node prev = null, current = start, next = null;
+        while (current != null) {
+            next = current.next;
+            current.next = prev;
+            prev = current;
+            current = next;
+        }
+        return prev;
+    }
+
+    // g. Display
+    public static void display(Node start) {
+        Node temp = start;
+        if (temp == null) System.out.println("List is empty.");
+        while (temp != null) {
+            System.out.println("Regd No: " + temp.regd_no + " | Mark: " + temp.mark);
+            temp = temp.next;
+        }
+    }
+
+    public static void main(String[] args) {
+        Node start = null;
+        while (true) {
+            System.out.println("\n**** MENU ****");
+            System.out.println("0: Exit | 1: Create | 2: Display | 3: InsBeg | 4: InsEnd | 5: InsAny");
+            System.out.println("6: DelBeg | 7: DelEnd | 8: DelAny | 9: DelByReg | 10: Search/Update");
+            System.out.println("11: Sort | 12: Count | 13: Reverse");
+            System.out.print("Choice: ");
+            int choice = sc.nextInt();
+
+            switch (choice) {
+                case 0: System.exit(0);
+                case 1: start = new Node(0, 0); create(start); break;
+                case 2: display(start); break;
+                case 3: start = InsBeg(start); break;
+                case 4: start = InsEnd(start); break;
+                case 5: start = InsAny(start); break;
+                case 6: start = DelBeg(start); break;
+                case 7: start = DelEnd(start); break;
+                case 8: start = DelAny(start); break;
+                case 9: start = DelByReg(start); break;
+                case 10: search(start); break;
+                case 11: sort(start); break;
+                case 12: System.out.println("Count: " + count(start)); break;
+                case 13: start = reverse(start); break;
+                default: System.out.println("Wrong choice");
+            }
+        }
+    }
+}
